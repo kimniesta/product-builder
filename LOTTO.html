@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>김니에스타 로또 번호 추천기</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, "Noto Sans KR", sans-serif;
+      background: linear-gradient(135deg, #ffe9a7, #dff1ff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 700px;
+      background: white;
+      border-radius: 28px;
+      padding: 40px 24px;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.18);
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: 38px;
+      color: #222;
+    }
+
+    .sub {
+      margin: 0 0 30px;
+      color: #555;
+      font-size: 17px;
+    }
+
+    .lotto-area {
+      background: #f5f9ff;
+      border: 2px dashed #9dccff;
+      border-radius: 24px;
+      padding: 28px 16px;
+      margin-bottom: 24px;
+    }
+
+    #numberBox,
+    #bonusBox {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      min-height: 64px;
+    }
+
+    #bonusBox {
+      margin-top: 20px;
+    }
+
+    .bonus-title {
+      width: 100%;
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 4px;
+    }
+
+    .ball {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-size: 23px;
+      font-weight: bold;
+      box-shadow: inset 0 -5px 8px rgba(0,0,0,0.22), 0 6px 12px rgba(0,0,0,0.15);
+    }
+
+    .yellow { background: #f2b705; }
+    .blue { background: #2f80ed; }
+    .red { background: #eb5757; }
+    .gray { background: #828282; }
+    .green { background: #27ae60; }
+
+    button {
+      width: 100%;
+      max-width: 320px;
+      padding: 18px 24px;
+      border: none;
+      border-radius: 16px;
+      background: #1f6feb;
+      color: white;
+      font-size: 20px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1557bd;
+    }
+
+    .notice {
+      margin-top: 20px;
+      color: #777;
+      font-size: 14px;
+    }
+
+    @media (max-width: 500px) {
+      h1 {
+        font-size: 30px;
+      }
+
+      .ball {
+        width: 48px;
+        height: 48px;
+        font-size: 19px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>김니에스타 로또 번호 추천기</h1>
+    <p class="sub">버튼을 누르면 로또 번호 6개와 보너스 번호 1개가 나옵니다.</p>
+
+    <div class="lotto-area">
+      <div id="numberBox">
+        <div class="ball yellow">?</div>
+        <div class="ball blue">?</div>
+        <div class="ball red">?</div>
+        <div class="ball gray">?</div>
+        <div class="ball green">?</div>
+        <div class="ball yellow">?</div>
+      </div>
+
+      <div id="bonusBox">
+        <div class="bonus-title">보너스 번호</div>
+        <div class="ball blue">?</div>
+      </div>
+    </div>
+
+    <button id="lottoButton">로또 번호 추천받기</button>
+
+    <p class="notice">이 번호는 재미를 위한 무작위 추천이며, 당첨을 보장하지 않습니다.</p>
+  </div>
+
+  <script>
+    const lottoButton = document.getElementById("lottoButton");
+    const numberBox = document.getElementById("numberBox");
+    const bonusBox = document.getElementById("bonusBox");
+
+    function getColorClass(number) {
+      if (number <= 10) {
+        return "yellow";
+      } else if (number <= 20) {
+        return "blue";
+      } else if (number <= 30) {
+        return "red";
+      } else if (number <= 40) {
+        return "gray";
+      } else {
+        return "green";
+      }
+    }
+
+    function createBall(number) {
+      const ball = document.createElement("div");
+      ball.className = "ball " + getColorClass(number);
+      ball.textContent = number;
+      return ball;
+    }
+
+    function makeLottoNumbers() {
+      const allNumbers = [];
+
+      for (let i = 1; i <= 45; i++) {
+        allNumbers.push(i);
+      }
+
+      for (let i = allNumbers.length - 1; i > 0; i--) {
+        const randomIndex = Math.floor(Math.random() * (i + 1));
+        const temp = allNumbers[i];
+        allNumbers[i] = allNumbers[randomIndex];
+        allNumbers[randomIndex] = temp;
+      }
+
+      const mainNumbers = allNumbers.slice(0, 6).sort(function(a, b) {
+        return a - b;
+      });
+
+      const bonusNumber = allNumbers[6];
+
+      numberBox.innerHTML = "";
+      bonusBox.innerHTML = '<div class="bonus-title">보너스 번호</div>';
+
+      for (let i = 0; i < mainNumbers.length; i++) {
+        numberBox.appendChild(createBall(mainNumbers[i]));
+      }
+
+      bonusBox.appendChild(createBall(bonusNumber));
+    }
+
+    lottoButton.addEventListener("click", makeLottoNumbers);
+  </script>
+</body>
+</html>
